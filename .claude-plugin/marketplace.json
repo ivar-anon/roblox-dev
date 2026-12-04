@@ -3,7 +3,7 @@
   "description": "Roblox/Luau game development toolkit for Claude Code — security, DataStores, performance, strict typing, architecture, UI and testing.",
   "owner": {
     "name": "Ivar",
-    "email": "nigliaivan@gmail.com"
+    "url": "https://github.com/ivar-anon"
   },
   "plugins": [
     {
