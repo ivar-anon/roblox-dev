@@ -71,8 +71,9 @@ with lifecycles, follow it — the phase discipline is the point.)
 
 - `_G`/`shared` create invisible dependencies, defeat the type checker, and
   break under require-order changes. **Always `require` explicitly.**
-- A module required twice returns the same instance (modules are cached) — 
-  this is your singleton mechanism; no globals needed.
+- A module required twice returns the same value (modules run once per Luau
+  environment) — this is your singleton mechanism; no globals needed. Server
+  and client each get their own copy.
 - **Caveat**: `require`-ing a ModuleScript from the Studio command bar creates
   a *separate* instance from the one your running game uses. For live QA
   manipulation, use gated cheat remotes instead (see roblox-testing).
@@ -80,8 +81,14 @@ with lifecycles, follow it — the phase discipline is the point.)
   (`Shop.ItemPurchased:Connect(...)`) rather than having systems reach into
   each other's internals. A tiny Signal implementation or a library both work.
 - Avoid require cycles: if A needs B and B needs A, extract the shared piece
-  into a third module or pass callbacks at `init` time. Luau errors on cyclic
-  requires at runtime.
+  into a third module or pass callbacks at `init` time. Roblox does **not**
+  error on a cyclic require: both threads hang silently, so a startup that
+  "just stops" with no output is the symptom.
+- Roblox supports require-by-string: `require("./Sibling")`,
+  `require("../Shared/Types")`, `require("@self/Child")`,
+  `require("@game/ReplicatedStorage/Shared/Types")`. It does not wait for
+  replication, so on the client `WaitForChild` the folder first. Match
+  whichever style the codebase already uses.
 
 ## Remotes as a Typed API Boundary
 
@@ -118,6 +125,10 @@ local TAG = "Chest"
 
 local function attach(chest: Instance)
 	-- connect prompts, set up state; register cleanup (see roblox-performance)
+end
+
+local function detach(chest: Instance)
+	-- run the cleanup registered in attach
 end
 
 for _, inst in CollectionService:GetTagged(TAG) do attach(inst) end
