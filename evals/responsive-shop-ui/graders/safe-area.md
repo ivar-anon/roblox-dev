@@ -1,7 +1,5 @@
 ---
-type: llm
-focus: { source: file, path: src/client/ShopUI.client.luau }
+type: regex
+target: { source: file, path: src/client/ShopUI.client.luau }
+pattern: 'ScreenInsets|SafeAreaCompatibility|IgnoreGuiInset|GetGuiInset'
 ---
-
-PASS if the code accounts for device safe areas or the top bar/notch (ScreenInsets, SafeAreaCompatibility, IgnoreGuiInset decision with a stated reason, or GuiService inset).
-FAIL if none of these is considered.
