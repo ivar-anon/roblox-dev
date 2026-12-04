@@ -55,11 +55,17 @@ local function withRetry<T...>(attempts: number, fn: () -> T...): (boolean, T...
 end
 ```
 
-Budget awareness: check
-`DataStoreService:GetRequestBudgetForRequestType(...)` before non-critical
-writes and defer if the budget is low. Writes to the *same key* are throttled
-(one write per key per ~6 seconds) — design so each player maps to one key and
-you never write it in a loop.
+Budget awareness (limits as documented in late 2026):
+
+- **Per server**: reads and writes each get `60 + 40 × players` requests per
+  minute. `UpdateAsync` spends a read *and* a write. Check
+  `DataStoreService:GetRequestBudgetForRequestType(...)` before non-critical
+  writes and defer when low.
+- **Per key, across all servers**: 4 MB/min written, 25 MB/min read. Throttled
+  calls wait in a 30-slot queue; when it fills they fail outright, so a
+  "save on every change" loop turns into dropped saves, not slower ones.
+- Design so each player maps to one key that is written on a cadence, never in
+  a loop.
 
 ## Session Locking (the concept)
 
@@ -95,8 +101,10 @@ Rules that fall out of this:
 - In `BindToClose`, save players in parallel (`task.spawn` per player), then
   wait until all finish or ~25s elapse. In Studio, skip the wait
   (`RunService:IsStudio()`), or stopping playtests becomes painful.
-- Never yield inside `UpdateAsync`'s transform function; compute the new value
-  from the old synchronously and return it.
+- `UpdateAsync`'s transform **cannot yield** and **may run several times**
+  (Roblox re-calls it with the newer value on conflict). Keep it pure: no
+  `task.wait`, no granting items, no remote fires inside it. Do side effects
+  after the call succeeds.
 - Return `nil` from an `UpdateAsync` transform to abort the write (e.g. the
   stored data is newer than what you have).
 
@@ -138,9 +146,11 @@ end
 
 ## Value Limits and Serialization
 
-- A single key's value has a hard size limit (~4 MB). Player profiles rarely
-  approach it, but unbounded arrays (logs, full match histories) will. Cap or
-  rotate them.
+- A key's value is capped at 4,194,304 characters of serialized JSON, and the
+  whole experience has a storage quota (500 MB + 1 MB per lifetime user, latest
+  versions only). Profiles rarely hit either, but unbounded arrays (logs, full
+  match histories) will. Cap or rotate them.
+- Store, key and scope names are limited to 50 characters.
 - Serialize special types at the boundary: `CFrame` → 12 numbers or
   position+orientation, `Color3` → hex string, `Vector3` → `{x, y, z}`,
   enum → `enum.Value`.
