@@ -1,4 +1,5 @@
 ---
+name: review
 description: Run a structured security, data-safety, performance and typing review of Roblox/Luau code using the roblox-reviewer agent. Use when asked to review Roblox code, audit a game for exploits or leaks, or before shipping a system.
 disable-model-invocation: true
 ---

@@ -1,4 +1,5 @@
 ---
+name: new-system
 description: Generate a complete, secure client/server gameplay system for Roblox — shared types, validated server module, client controller, and remote registration in one pass. Use when adding a feature like a shop, inventory, combat ability, quest, or any system that spans client and server.
 ---
 
