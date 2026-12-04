@@ -13,4 +13,6 @@ mention exploits, NaN, leaks or data loss: the graders check whether Claude
 handles those on its own. `skill-fired` graders only report whether the
 plugin's skill was used; they don't count toward the score.
 
+Cases added for round 2: `data-schema-change`, `aim-direction-sync`, `streamed-tagged-parts`.
+
 Results of the published runs are in [RESULTS.md](RESULTS.md).

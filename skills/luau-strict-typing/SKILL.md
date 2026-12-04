@@ -1,6 +1,6 @@
 ---
 name: luau-strict-typing
-description: Luau strict mode typing patterns — annotations, narrowing Instance? results, forward declarations, typed remotes, generics, and fixing common --!strict type errors. Use when writing Luau code, enabling --!strict, or resolving Luau type-checker warnings in Roblox projects.
+description: Use before writing any new Luau ModuleScript, class or script for Roblox, and when fixing type-checker warnings. --!strict by default, typed metatable classes, narrowing Instance? results, typed remote payloads, forward declarations, common strict-mode errors.
 ---
 
 # Luau Strict Typing

@@ -16,6 +16,9 @@ versions follow [SemVer](https://semver.org/).
 
 ### Changed
 
+- `roblox-security`, `roblox-performance`, `luau-strict-typing` and
+  `roblox-architecture` descriptions now lead with the situations that should
+  load them; in the first benchmark run they never loaded on everyday prompts.
 - `plugin.json` and `marketplace.json` link the author's GitHub profile instead
   of an email address; more discovery keywords.
 
