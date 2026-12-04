@@ -49,7 +49,7 @@ check("isIntegerIn rejects numeric string", not oneToTen("5"))
 check("isIntegerIn rejects nil", not oneToTen(nil))
 
 -- isKeyOf --------------------------------------------------------------------
-local catalog: { [string]: unknown } = { sword = true, bow = true }
+local catalog: { [string]: { price: number } } = { sword = { price = 10 }, bow = { price = 25 } }
 local isItemId = Validators.isKeyOf(catalog)
 check("isKeyOf accepts known key", isItemId("sword"))
 check("isKeyOf rejects unknown key", not isItemId("shield"))
