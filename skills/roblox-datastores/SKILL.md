@@ -1,4 +1,5 @@
 ---
+name: roblox-datastores
 description: Safe player data persistence in Roblox — DataStore retry/backoff, session locking, autosaves, BindToClose, schema versioning and migration. Use when writing or reviewing any code that touches DataStoreService, player profiles, saving/loading, or data loss bugs.
 ---
 

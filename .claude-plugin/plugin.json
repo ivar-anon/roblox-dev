@@ -4,7 +4,7 @@
   "version": "0.1.1",
   "author": {
     "name": "Ivar",
-    "email": "nigliaivan@gmail.com"
+    "url": "https://github.com/ivar-anon"
   },
   "homepage": "https://github.com/ivar-anon/roblox-dev",
   "repository": "https://github.com/ivar-anon/roblox-dev",
@@ -16,6 +16,9 @@
     "rojo",
     "datastore",
     "security",
-    "game-development"
+    "game-development",
+    "claude-code",
+    "agent-skills",
+    "roblox-studio"
   ]
 }

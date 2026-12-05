@@ -1,4 +1,5 @@
 ---
+name: luau-strict-typing
 description: Luau strict mode typing patterns — annotations, narrowing Instance? results, forward declarations, typed remotes, generics, and fixing common --!strict type errors. Use when writing Luau code, enabling --!strict, or resolving Luau type-checker warnings in Roblox projects.
 ---
 

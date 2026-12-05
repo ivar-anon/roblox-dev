@@ -1,4 +1,5 @@
 ---
+name: roblox-testing
 description: Testing and QA workflows for Roblox games — gated cheat remotes for live-state QA, TestEZ unit tests, pure-logic module design for testability, and multi-client playtesting. Use when setting up testing, debugging state-dependent bugs, verifying gameplay systems, or reviewing QA tooling.
 ---
 

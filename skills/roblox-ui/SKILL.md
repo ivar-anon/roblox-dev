@@ -1,4 +1,5 @@
 ---
+name: roblox-ui
 description: Roblox UI and visual effects patterns — responsive scaling, TweenService animation, CanvasGroup clipping, ViewportFrames, particle gotchas, and juicy game-feel effects. Use when building or reviewing ScreenGuis, HUDs, shop/inventory interfaces, animations, or VFX in Roblox.
 ---
 
