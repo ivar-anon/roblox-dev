@@ -65,6 +65,15 @@ for (const folder of skillFolders) {
     fail(`${folder}: SKILL.md has no frontmatter`);
     continue;
   }
+  // Agent Skills spec (agentskills.io): `name` is required, must match the
+  // folder, and be lowercase letters/digits/single hyphens, max 64 chars.
+  // Without it, `npx skills add` and other non-Claude agents skip the skill.
+  const nameMatch = fm[1].match(/^name:\s*(.+)$/m);
+  const name = nameMatch?.[1].trim();
+  if (!name) fail(`${folder}: frontmatter name missing (required by the Agent Skills spec)`);
+  else if (name !== folder) fail(`${folder}: name "${name}" must match the folder name`);
+  else if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name) || name.length > 64)
+    fail(`${folder}: name "${name}" is not a valid Agent Skills name`);
   const descMatch = fm[1].match(/^description:\s*(.+)$/m);
   if (!descMatch || descMatch[1].trim().length < 20) {
     fail(`${folder}: frontmatter description missing or too short`);

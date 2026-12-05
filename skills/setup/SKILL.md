@@ -1,4 +1,5 @@
 ---
+name: setup
 description: Scaffold a professional Roblox project with Rojo, Wally, Selene, StyLua, strict Luau, and GitHub Actions CI. Use when starting a new Roblox project or adding proper tooling to an existing one.
 disable-model-invocation: false
 ---

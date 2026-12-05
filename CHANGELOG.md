@@ -4,13 +4,23 @@ All notable changes to this project will be documented in this file.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [SemVer](https://semver.org/).
 
-## [0.1.2] - 2026-12-05
+## [Unreleased]
 
 ### Added
 
+- Every `SKILL.md` now declares `name`, as the [Agent Skills](https://agentskills.io)
+  spec requires, so the skills install in Codex, Cursor, Gemini CLI and other
+  agents with `npx skills add ivar-anon/roblox-dev`. README documents it.
+- `scripts/validate.mjs` fails when a skill's `name` is missing, does not match
+  its folder, or breaks the spec's naming rules.
 - Before/after demo at the top of `README.md` and `README.es.md`: an
   exploitable purchase remote next to the `SafeRemote` version, with the
   holes `roblox-security` flags.
+
+### Changed
+
+- `plugin.json` and `marketplace.json` link the author's GitHub profile instead
+  of an email address; more discovery keywords.
 
 ## [0.1.1] - 2026-12-04
 

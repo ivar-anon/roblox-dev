@@ -1,4 +1,5 @@
 ---
+name: roblox-performance
 description: Roblox performance and memory patterns — connection leak prevention, per-frame allocation discipline, StreamingEnabled, network traffic reduction, instance budgets, and profiling. Use when diagnosing lag/memory growth, writing RunService loops, or reviewing Roblox code for performance.
 ---
 
