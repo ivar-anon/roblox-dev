@@ -1,4 +1,4 @@
-std = "roblox"
+std = "roblox+testez"
 
 [lints]
 global_usage = "deny"

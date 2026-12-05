@@ -9,6 +9,16 @@ bug classes that dominate Roblox crash logs: nil indexing, wrong remote
 payloads, and typo'd properties. These are the patterns that make strict mode
 pleasant instead of a fight.
 
+## Which Type Solver?
+
+Luau has two type checkers. Since Nov 2025 the **new solver** is the default
+for nonstrict/nocheck scripts, but `--!strict` scripts stay on the old one
+unless the place enables `Workspace.UseNewLuauTypeSolver`. Error wording and
+some features differ, so check which one the project uses before chasing an
+error. New-solver features: read-only properties (`read x: number`), type
+functions (`keyof<T>`, `index<T, K>`, user-defined `type function`), and
+looser casting rules.
+
 ## File Header and Basics
 
 ```lua
@@ -153,17 +163,23 @@ local function map<T, U>(list: { T }, fn: (T) -> U): { U }
 end
 ```
 
-Generic functions cover most needs. Reach for `keyof`, indexers
-(`{ [string]: number }`), and unions (`"sword" | "bow"` string literal types)
-before reaching for `any`.
+Generic functions cover most needs. Reach for indexers
+(`{ [string]: number }`), unions (`"sword" | "bow"` string literal types) and,
+on the new solver, `keyof<T>` before reaching for `any`.
+
+Table types are **invariant** in their value type: a function taking
+`{ [string]: unknown }` rejects a `{ [string]: Item }` catalog. Make it
+generic (`<V>(map: { [string]: V })`) instead of widening the caller.
 
 ## Common Strict-Mode Errors and Fixes
+
+(Wording below is approximate; it differs between the old and new solver.)
 
 | Error | Fix |
 | --- | --- |
 | `Type 'Instance' does not have key 'Humanoid'` | You indexed a generic Instance. Narrow: `local h = model:FindFirstChildOfClass("Humanoid"); if not h then return end`. |
 | `Type 'Instance?' could be nil` | Guard, `assert`, or restructure so the value is non-optional. Do not sprinkle `::`. |
-| `Cannot call non-function` on a forward-declared local | You used `local function name` for the assignment, shadowing the declaration. Use `name = function`. |
+| Runtime `attempt to call a nil value` on a forward-declared function | You used `local function name` for the assignment, shadowing the declaration, so callers still see the nil original. Use `name = function`. |
 | `Key 'x' not found in table` when building tables incrementally | Declare the full type up front: `local t: Item = { id = "", price = 0, stackable = nil }` or build with a typed constructor. |
 | Recursive type errors on self-referencing tables | Name the type first: `type Node = { value: number, next: Node? }`. |
 | `never` types appearing after narrowing | Two narrowings contradicted (e.g. `typeof(x) == "string"` inside a branch where x is number). Re-check the logic — the checker found a real bug. |

@@ -90,6 +90,10 @@ Determinism rule: pure modules take randomness as an injected function
 
 ## Unit Tests with TestEZ
 
+Roblox archived TestEZ in Sep 2024 (it still works and many projects use it).
+For new projects, Jest Lua (`jsdotlua/jest-lua`) is the maintained option and
+has a TestEZ migration guide; the pure-core advice below applies to both.
+
 ```lua
 -- LevelCurve.spec.luau
 return function()
@@ -124,7 +128,7 @@ end
 
 ## Playtesting Multiplayer Behavior
 
-- **Studio multi-client test** (Test tab → Clients and Servers, 2+ players)
+- **Studio multi-client test** (testing-mode dropdown → Server & Clients, 2+ clients, then Play)
   is the only way to catch replication assumptions: state you forgot to
   replicate, remotes assuming one player, UI showing player A's data to
   player B.

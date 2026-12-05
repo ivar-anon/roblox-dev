@@ -41,7 +41,10 @@ function Validators.isIntegerIn(min: number, max: number): Validator
 end
 
 --- A string that is a key of the given map (e.g. an item id in a catalog).
-function Validators.isKeyOf(map: { [string]: unknown }): Validator
+--- Generic so typed catalogs like `{ [string]: { price: number } }` are
+--- accepted: table value types are invariant, so `{ [string]: unknown }`
+--- would reject them under --!strict.
+function Validators.isKeyOf<V>(map: { [string]: V }): Validator
 	return function(value: unknown): boolean
 		return type(value) == "string" and map[value :: string] ~= nil
 	end

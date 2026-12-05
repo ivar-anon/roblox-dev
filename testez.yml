@@ -1,0 +1,43 @@
+---
+# TestEZ globals injected into *.spec.luau files by the test runner.
+# Combined with the Roblox std in selene.toml: std = "roblox+testez".
+globals:
+  describe:
+    args:
+      - type: string
+      - type: function
+  describeFOCUS:
+    args:
+      - type: string
+      - type: function
+  describeSKIP:
+    args:
+      - type: string
+      - type: function
+  it:
+    args:
+      - type: string
+      - type: function
+  itFOCUS:
+    args:
+      - type: string
+      - type: function
+  itSKIP:
+    args:
+      - type: string
+      - type: function
+  beforeAll:
+    args:
+      - type: function
+  afterAll:
+    args:
+      - type: function
+  beforeEach:
+    args:
+      - type: function
+  afterEach:
+    args:
+      - type: function
+  expect:
+    args:
+      - type: any

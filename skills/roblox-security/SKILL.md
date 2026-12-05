@@ -62,12 +62,13 @@ Key traps:
 
 - `NaN` passes `typeof(x) == "number"` and most comparisons. Check `x ~= x`.
 - `math.huge` and `-math.huge` pass number checks. Clamp or bound everything.
-- Tables sent through remotes lose metatables and can have mixed/sparse keys.
-  If you accept a table, validate every field you read; better, avoid table
-  arguments and send scalars.
-- An `Instance` argument can be any instance the client can see — or one that
-  no longer exists (arrives as the instance, but `Parent` may be nil). Verify
-  it is the *kind* of instance you expect AND that the player may act on it.
+- Tables sent through remotes lose metatables, functions inside them arrive as
+  `nil`, and non-string keys are converted to strings. If you accept a table,
+  validate every field you read; better, avoid table arguments and send
+  scalars.
+- An `Instance` argument can be any instance the client can see. One the client
+  created locally arrives as `nil`. Verify it is the *kind* of instance you
+  expect AND that the player may act on it.
 - Never index a remote argument before type-checking it: `itemId.Name` on a
   non-Instance throws and kills your handler thread.
 
@@ -134,9 +135,10 @@ retry loops cause false positives).
 ## RemoteFunction Hazards
 
 - **Never call `RemoteFunction:InvokeClient` from the server for anything you
-  need.** An exploiter (or a crashed client) can simply never return, leaking
-  the server thread forever, or return garbage. If you must notify the client
-  and get an answer, use two RemoteEvents with a server-side timeout.
+  need.** A client that never returns yields the server thread forever; one
+  that errors or disconnects makes the call throw on the server; any client
+  can return garbage. If you must notify the client and get an answer, use two
+  RemoteEvents with a server-side timeout.
 - Server-side `OnServerInvoke` needs the same validation as events, plus: its
   return value is an information channel. Don't return internal state the
   client shouldn't see.
@@ -157,9 +159,19 @@ When reviewing a codebase, look for these specific patterns:
 
 ## Character Physics Reality
 
-The client simulates and replicates its own character movement. This means
-speed/fly/teleport hacks cannot be fully prevented, only detected and bounded
-server-side:
+By default the client simulates and replicates its own character movement, so
+speed/fly/teleport hacks cannot be prevented, only detected and bounded
+server-side.
+
+Roblox's **Server Authority** mode (`Workspace.AuthorityMode =
+Enum.AuthorityMode.Server`, out of beta since 2026) makes the server
+authoritative for movement and physics with client prediction. It requires
+rewriting movement logic around `RunService:BindToSimulation`, `InputAction`s,
+deferred signals and streaming, so suggest it for new competitive games, not
+as a drop-in fix. It does **not** validate remote arguments: everything above
+still applies.
+
+Without Server Authority:
 
 - Periodically sample `HumanoidRootPart.Position` on the server; flag
   displacement that exceeds max legitimate speed × elapsed time (with margin
