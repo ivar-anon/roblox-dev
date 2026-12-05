@@ -4,6 +4,44 @@ All notable changes to this project will be documented in this file.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [SemVer](https://semver.org/).
 
+## [0.1.1] - 2026-12-04
+
+Skills re-checked against the current Roblox documentation.
+
+### Fixed
+
+- `roblox-datastores`: replaced the outdated "one write per key every ~6 s"
+  rule with the documented per-server budgets and per-key throughput limits
+  (4 MB/min write, 25 MB/min read, 30-slot throttle queue); exact value size
+  limit (4,194,304 characters), experience storage quota and 50-character
+  name limits; `UpdateAsync` transforms may run several times, so keep them
+  free of side effects.
+- `roblox-architecture`: cyclic requires hang silently in Roblox instead of
+  erroring; modules are cached per Luau environment; documented
+  require-by-string (`./`, `../`, `@self`, `@game`); the CollectionService
+  snippet now defines `detach`.
+- `roblox-security`: client-created instances arrive on the server as `nil`;
+  remote tables drop functions and stringify non-string keys; `InvokeClient`
+  also throws when the client errors or disconnects; added Server Authority
+  mode as the opt-in fix for movement exploits.
+- `roblox-performance`: `PreRender` replaces the superseded `RenderStepped`;
+  Script Profiler replaces the old Script Performance panel;
+  `UnreliableRemoteEvent` drops payloads over 1000 bytes; fixed a garbled
+  sentence about Instance-keyed tables.
+- `luau-strict-typing`: explains the old vs new type solver and which
+  features need the new one; table invariance and the generic fix; corrected
+  the forward-declaration shadowing symptom.
+- `roblox-testing`: TestEZ is archived (Jest Lua is the maintained option);
+  current Studio path for Server & Clients tests.
+- `roblox-ui`: removed an unverified claim about particles inside unions.
+- `setup`: tool pins updated (Rojo 7.7.1, Selene 0.33.0, StyLua 2.6.0); the
+  `Types.luau` template returns a table; no unverified ProfileStore package
+  name.
+- `Validators.isKeyOf` is generic, so typed catalogs such as
+  `{ [string]: { price: number } }` pass `--!strict`.
+- `selene examples` now passes: TestEZ globals are declared in `testez.yml`
+  (`std = "roblox+testez"`).
+
 ## [0.1.0] - 2026-09-10
 
 ### Added

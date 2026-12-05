@@ -44,7 +44,7 @@ realm = "shared"
 # Trove = "sleitnick/trove@1"
 
 [server-dependencies]
-# ProfileStore = "loleris/profilestore@1"
+# ProfileStore: look up the current package name on wally.run, or vendor its single module
 ```
 
 ## selene.toml
@@ -130,13 +130,13 @@ The Rokit manifest `rokit.toml` (commit it) pins tool versions:
 
 ```toml
 [tools]
-rojo = "rojo-rbx/rojo@7.4.4"
+rojo = "rojo-rbx/rojo@7.7.1"
 wally = "UpliftGames/wally@0.3.2"
-selene = "Kampfkarren/selene@0.27.1"
-stylua = "JohnnyMorganz/StyLua@0.20.0"
+selene = "Kampfkarren/selene@0.33.0"
+stylua = "JohnnyMorganz/StyLua@2.6.0"
 ```
 
-(Bump pins as needed; these are known-good starting points.)
+(Latest releases as of Dec 2026; bump pins as needed.)
 
 ## src/shared/Types.luau
 
@@ -150,7 +150,7 @@ export type PlayerProfile = {
 	coins: number,
 }
 
-return nil
+return {}
 ```
 
 ## src/shared/Config.luau

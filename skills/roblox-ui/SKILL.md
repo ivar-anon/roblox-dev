@@ -41,10 +41,10 @@ local function openPanel(panel: Frame)
 end
 ```
 
-- Hand-rolled `RenderStepped` easing loops are jittery, leak connections, and
-  can't be cancelled cleanly. TweenService handles all of it. Keep a passive
-  frame loop only for what tweens can't express (e.g. triggering a sound at an
-  animation midpoint).
+- Hand-rolled `PreRender`/`RenderStepped` easing loops are jittery, leak
+  connections, and can't be cancelled cleanly. TweenService handles all of it.
+  Keep a passive frame loop only for what tweens can't express (e.g.
+  triggering a sound at an animation midpoint).
 - Reuse `TweenInfo` constants; define an animation vocabulary
   (`FAST = 0.15 Quad`, `BOUNCY = 0.3 Back`) so the whole UI feels coherent.
 - Cancel the previous tween before starting a new one on the same property
@@ -85,9 +85,6 @@ For item/character previews in inventories and shops:
 
 ## Particles & World-Space VFX Gotchas
 
-- **ParticleEmitters do not render when parented inside Union operations.**
-  Parent the emitter to a normal (invisible, non-collidable) Part positioned
-  where you need it.
 - Several particle behaviors only preview in Play mode — judge VFX in Play
   solo, not the edit viewport.
 - `emitter:Emit(n)` for bursts (pickup, hit flash); leave `Enabled = false`.
@@ -125,7 +122,7 @@ Effects that make actions feel good, ordered by cost-effectiveness:
 | Red flag | Fix |
 | --- | --- |
 | Pixel Offsets everywhere | Convert to Scale + constraints. |
-| `RenderStepped` easing loops for UI | TweenService. |
+| `PreRender`/`RenderStepped` easing loops for UI | TweenService. |
 | Tweening 30 children's transparency separately | CanvasGroup + `GroupTransparency`. |
 | UI built entirely from Instance.new in code, or entirely hand-edited with no source of truth | Either works — but pick one per UI and keep it; hybrid drift makes every edit a hunt. Keep static layout in Studio/Rojo-synced instances, dynamic lists code-generated from templates. |
 | ScreenGui logic reading game state directly from workspace | Client controllers receive state via remotes/signals (see roblox-architecture); UI renders, it doesn't compute. |

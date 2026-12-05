@@ -42,7 +42,7 @@ Review every target file through four lenses, in this order:
 - Connections created without a cleanup path (especially inside
   `PlayerAdded`/`CharacterAdded` and per-instance loops); tables keyed by
   Player/Instance with no removal on leave/destroy.
-- Per-frame allocations in `RenderStepped`/`Heartbeat`; remotes fired per
+- Per-frame allocations in `PreRender`/`RenderStepped`/`Heartbeat`; remotes fired per
   frame; server-side tweens on world objects.
 - Polling loops (`while true do task.wait()`) where events exist.
 - Client code assuming instances exist under StreamingEnabled (direct

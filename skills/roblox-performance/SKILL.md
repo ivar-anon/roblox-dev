@@ -57,16 +57,17 @@ Checklist for every system:
   keyed by Player instances leak the whole Player otherwise).
 - Character connections cleaned on `CharacterRemoving` / respawn.
 - `Instance.Destroying` (or your maid) tears down per-instance loops.
-- Long-lived tables keyed by Instances: prefer keying by `instance:GetDebugId()`
-  never — key by the instance but *guarantee* removal, or use weak tables
-  knowingly.
+- Long-lived tables keyed by Instances: key by the instance itself (not
+  `GetDebugId()` strings) and *guarantee* removal on `Destroying`, or use weak
+  tables knowingly.
 
-## Per-Frame Discipline (`RenderStepped` / `Heartbeat`)
+## Per-Frame Discipline (`PreRender` / `Heartbeat`)
 
 - **Allocate nothing per frame** in hot paths: no fresh tables, no closures,
   no string concatenation. Reuse buffers; hoist closures out of the loop.
-- `RenderStepped` blocks the frame — only camera/input-critical work belongs
-  there. Visual updates go in `Heartbeat` (or `PreRender` judiciously).
+- `PreRender` (the documented replacement for `RenderStepped`, which is now
+  marked superseded) blocks the frame: only camera/input-critical work belongs
+  there. Other per-frame updates go in `Heartbeat`.
 - Batch by cadence: not everything needs 60 Hz. Healthbars at 10 Hz, minimap
   at 4 Hz. Accumulate `dt` and early-return.
 - Prefer **TweenService** over manual per-frame easing — it's C-side, smoother,
@@ -80,7 +81,8 @@ Checklist for every system:
 - **Never fire remotes per frame.** Batch state into snapshots (e.g. 10 Hz)
   or send events only on change.
 - Use **UnreliableRemoteEvent** for transient, loss-tolerant data (VFX
-  triggers, continuous position hints) — it skips retransmission overhead.
+  triggers, continuous position hints): no retransmission, no ordering, and
+  payloads over 1000 bytes are silently dropped.
 - Replicate *results*, not *simulation*: send "mob 12 died", not per-frame mob
   HP for every mob.
 - Payload size: strings and table keys cost bytes on the wire. Send compact
@@ -125,8 +127,9 @@ Modern default; assume it's on:
 - **Developer Console → Memory** (F9): watch `PlaceMemory` categories; steady
   growth in `LuaHeap` while idle = leaked closures/tables; growth in
   `Instances` = undestroyed objects.
-- **Script Performance** panel: per-script rate and activity; a "small" script
-  at 3% activity × 200 instances of it is your frame budget.
+- **Script Profiler** (Developer Console → tools dropdown → ScriptProfiler):
+  per-function CPU time, on client or server. A "small" function × 200
+  instances of its script is your frame budget.
 - Test with production-like load: Studio with 1 player and 30 mobs tells you
   nothing about 40 players and 600 mobs. Use test places with bot load.
 
@@ -138,7 +141,7 @@ Modern default; assume it's on:
 | `while true do task.wait() end` polling for a condition | Event exists for almost everything; poll at low Hz only as a last resort. |
 | `FindFirstChild` chains every frame | Cache references outside the loop; they don't change per frame. |
 | Server-side `TweenService` on world objects | Replicates continuously; tween on clients. |
-| Remote fired inside `RenderStepped`/mouse-move | Batch to ≤10 Hz. |
+| Remote fired inside `PreRender`/`RenderStepped`/mouse-move | Batch to ≤10 Hz. |
 | Tables keyed by `Player` or `Instance` with no removal path | Leaks the instance and everything under it. |
 | Per-frame `Instance.new` for effects | Pool them. |
 | `#part:GetChildren() > 0` style calls in loops | `GetChildren()` allocates a fresh table each call. |
