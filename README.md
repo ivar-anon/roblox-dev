@@ -7,6 +7,45 @@ memory, and `--!strict` typing by default.
 
 *Leído en español: [README.es.md](README.es.md)*
 
+## Before / after
+
+A purchase remote the way generic AI code usually writes it:
+
+```lua
+--!strict
+BuyItem.OnServerEvent:Connect(function(player, itemId, quantity, price)
+	Shop.charge(player, price * quantity)
+	Shop.grant(player, itemId, quantity)
+end)
+```
+
+> **What `roblox-security` flags:** the client picks the `price` (send `0`
+> or `-1000` and get paid), `quantity` accepts `NaN`, `math.huge` and
+> fractions, any `itemId` is accepted, and nothing stops a client from
+> firing it 1,000 times a second.
+
+The same remote with the plugin installed, using
+[`SafeRemote`](examples/safe-remote) (rate limit → type → range → server
+catalog → server price):
+
+```lua
+--!strict
+local Catalog: { [string]: { price: number } } = {
+	Sword = { price = 250 },
+	Potion = { price = 40 },
+}
+
+SafeRemote.on("BuyItem", {
+	rate = { perSecond = 3, burst = 5 },
+	args = { SafeRemote.isStringUpTo(32), SafeRemote.isIntegerIn(1, 100) },
+}, function(player, itemId, quantity)
+	local item = Catalog[itemId]
+	if item and Shop.charge(player, item.price * quantity) then -- server-side price
+		Shop.grant(player, itemId, quantity)
+	end
+end)
+```
+
 ## Why
 
 Claude is good at Lua. Roblox is not Lua — it is a hostile networked
