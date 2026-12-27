@@ -20,8 +20,8 @@ character physics, and inspect everything replicated to them. Security exists
    tables shaped to crash your handler, and Instances that don't exist.
 3. **Anything replicated to the client is public.** Code in
    `ReplicatedStorage`, `StarterPlayerScripts`, `StarterGui`; all remote names;
-   all attribute values. Never ship secrets, admin lists with privileges
-   decided client-side, or "hidden" prices.
+   all attribute values. Never put admin lists, privileges decided
+   client-side, or "hidden" prices there.
 4. **The client may run nothing you sent, or run it modified.** Client-side
    anti-cheat is a speed bump, not a wall. It filters casual cheaters only.
 
@@ -73,8 +73,9 @@ Key traps:
 - Never index a remote argument before type-checking it: `itemId.Name` on a
   non-Instance throws and kills your handler thread.
 
-For larger games, centralize this in a guard module (or use a runtime type
-library) so every remote handler starts with a declarative check.
+For larger games, centralize this in a guard module so every remote handler
+starts with a declarative check. [references/safe-remote.md](references/safe-remote.md)
+has a complete one (rate limit → type → range → handler) ready to copy.
 
 ## Distance and Line-of-Sight Checks
 
@@ -102,28 +103,28 @@ budgets stop both damage and server load:
 
 ```lua
 --!strict
-local buckets: { [Player]: { [string]: { tokens: number, last: number } } } = {}
+local budgets: { [Player]: { [string]: { left: number, last: number } } } = {}
 
-local function allow(player: Player, key: string, ratePerSec: number, burst: number): boolean
+local function allow(player: Player, remoteName: string, ratePerSec: number, burst: number): boolean
 	local now = os.clock()
-	local playerBuckets = buckets[player]
-	if not playerBuckets then
-		playerBuckets = {}
-		buckets[player] = playerBuckets
+	local playerBudgets = budgets[player]
+	if not playerBudgets then
+		playerBudgets = {}
+		budgets[player] = playerBudgets
 	end
-	local b = playerBuckets[key]
+	local b = playerBudgets[remoteName]
 	if not b then
-		b = { tokens = burst, last = now }
-		playerBuckets[key] = b
+		b = { left = burst, last = now }
+		playerBudgets[remoteName] = b
 	end
-	b.tokens = math.min(burst, b.tokens + (now - b.last) * ratePerSec)
+	b.left = math.min(burst, b.left + (now - b.last) * ratePerSec)
 	b.last = now
-	if b.tokens < 1 then return false end
-	b.tokens -= 1
+	if b.left < 1 then return false end
+	b.left -= 1
 	return true
 end
 
-Players.PlayerRemoving:Connect(function(player) buckets[player] = nil end)
+Players.PlayerRemoving:Connect(function(player) budgets[player] = nil end)
 ```
 
 Use it as the first line of every remote handler:

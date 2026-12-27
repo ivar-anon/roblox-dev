@@ -25,7 +25,7 @@ end)
 > firing it 1,000 times a second.
 
 The same remote with the plugin installed, using
-[`SafeRemote`](examples/safe-remote) (rate limit → type → range → server
+[`SafeRemote`](skills/roblox-security/references/safe-remote.md) (rate limit → type → range → server
 catalog → server price):
 
 ```lua
@@ -117,10 +117,11 @@ skill with `--skill roblox-security`.
 
 ## Example
 
-The [`examples/safe-remote`](examples/safe-remote) folder contains
-`SafeRemote.luau` — a strict-typed remote wrapper implementing the plugin's
-validation ladder (token-bucket rate limiting, NaN/infinity-safe validators)
-— with its TestEZ spec. It shows the code style every skill pushes toward.
+[`SafeRemote`](skills/roblox-security/references/safe-remote.md) is a
+strict-typed remote wrapper implementing the plugin's validation ladder (rate
+limiting, NaN/infinity-safe validators), ready to paste into Studio. It shows
+the code style every skill pushes toward. Its tests and tooling live in the
+[`lab`](https://github.com/ivar-anon/roblox-dev/tree/lab) branch.
 
 ## Philosophy
 
@@ -141,4 +142,7 @@ first-class: this plugin is maintained bilingually.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE.md)
+
+roblox-dev is an independent community project. It is not affiliated with,
+endorsed by, or sponsored by Roblox Corporation or Anthropic.

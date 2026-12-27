@@ -22,7 +22,7 @@ Review every target file through four lenses, in this order:
 - Rate limiting on remotes an exploiter could spam.
 - `InvokeClient` used for anything the server needs → finding (client can
   hang the thread forever).
-- Secrets, admin gates, or price tables living in replicated containers.
+- Admin gates or authoritative price tables living in replicated containers.
 - QA/cheat remotes: gated server-side by UserId allowlist + `IsStudio`, not
   by hidden UI.
 

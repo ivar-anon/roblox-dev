@@ -22,17 +22,19 @@ in **English or Spanish** are equally welcome, for both code and docs.
    more than "validate your inputs".
 3. **Dense beats long.** Skills are loaded into a working context; padding
    has a real cost. Cut anything Claude already does right without help.
-4. **Code samples are `--!strict`** and must type-check and stay formatted.
-   CI runs `luau-lsp analyze` (strict, with Roblox definitions), the
-   standalone tests, and `stylua --check` over `examples/` and `tests/`.
-   Selene is configured (`selene.toml`) for local linting — run
-   `selene examples` before you push.
+4. **Code samples are `--!strict`** and must type-check. The runnable
+   sources, their tests and the lint setup live in the `lab` branch
+   (`luau-lsp analyze` with Roblox definitions, standalone Luau tests, Selene
+   and StyLua).
+5. **`main` only holds plugin content**: Markdown, JSON and images. The Claude
+   directory refuses scripts and tool configs, so those go to `lab`.
 
 ## Workflow
 
 1. Fork, branch from `main`.
-2. `node scripts/validate.mjs` must pass.
-3. For Luau changes: `stylua examples && selene examples`.
+2. `claude plugin validate . --profile directory` must pass.
+3. If you change a code sample, change its source in `lab` too and run its
+   checks there.
 4. Open a PR describing *what real problem* the change addresses.
 
 ## Testing the plugin locally
@@ -41,10 +43,10 @@ in **English or Spanish** are equally welcome, for both code and docs.
 claude --plugin-dir ./roblox-dev
 ```
 
-Then exercise a skill (`/roblox-dev:review examples`) or just write some
-Luau and watch which skills activate.
+Then run `/roblox-dev:review` on a script, or write some Luau and watch which
+skills activate.
 
 ## Conduct
 
-Be kind, assume good faith, review the code not the person. Reports to the
-maintainer's email in `plugin.json`.
+Be kind, assume good faith, review the code not the person. Open an
+issue to reach the maintainer.
