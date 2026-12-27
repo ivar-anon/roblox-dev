@@ -158,7 +158,7 @@ Practical notes:
 | Renders state, plays effects, reads input | `client/Controllers/` |
 | Pure logic both sides run (damage formula, level curve) | `shared/Util/` — server result is authoritative; client copy is for prediction/UI only |
 | Type definitions crossing the boundary | `shared/Types.luau` |
-| Tunable numbers | `shared/Config.luau` (client-readable) or server-only config when secret |
+| Tunable numbers | `shared/Config.luau` (client-readable) or server-only config when players must not see it |
 | Per-instance parameters | Attributes on the instance |
 | Assets (models, sounds) | `ReplicatedStorage/Assets` (client needs them) or `ServerStorage` (spawned server-side) |
 

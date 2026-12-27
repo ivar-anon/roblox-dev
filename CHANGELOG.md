@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [SemVer](https://semver.org/).
 
+## [0.1.3] - 2026-12-27
+
+### Changed
+
+- `main` now holds plugin content only (Markdown, JSON). The runnable example
+  sources, tests, linter configs and CI moved to the `lab` branch, because the
+  Claude directory accepts only documents and images.
+- `SafeRemote` ships as a reference inside `roblox-security`, so Claude can
+  read it on every surface, including claude.ai.
+- The rate limiter in `roblox-security` uses `left` instead of `tokens`; the CI
+  template no longer spells out the action's default credential input. Behavior
+  is unchanged.
+- READMEs state that the project is independent from Roblox and Anthropic.
+
 ## [0.1.2] - 2026-12-05
 
 ### Added

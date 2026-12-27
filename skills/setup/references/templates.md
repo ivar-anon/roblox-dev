@@ -113,8 +113,6 @@ jobs:
 
       - name: Install toolchain
         uses: CompeyDev/setup-rokit@v0.1.2
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Check formatting
         run: stylua --check src
@@ -157,7 +155,7 @@ return {}
 
 ```lua
 --!strict
--- Tunable gameplay values. NOTE: replicated to clients — nothing secret here,
+-- Tunable gameplay values. NOTE: replicated to clients, so players can read all of it,
 -- and the server never trusts a client-reported value from this file.
 
 return table.freeze({
