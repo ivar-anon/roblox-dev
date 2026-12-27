@@ -75,16 +75,13 @@ claude --plugin-dir ./roblox-dev
 ### Other agents (Codex, Cursor, Gemini CLI, Copilot…)
 
 The skills follow the open [Agent Skills](https://agentskills.io) format, so
-any compatible agent can load them:
-
-```bash
-npx skills add ivar-anon/roblox-dev
-```
+any compatible agent can load them. Copy the folders you want from
+[`skills/`](skills) into the place where your agent reads its skills; the
+agent's own documentation says where that is.
 
 The seven knowledge skills work everywhere. `setup`, `new-system` and `review`
 are written as Claude Code commands: elsewhere they install as plain skills,
-and `review` relies on Claude Code's `roblox-reviewer` agent. Install a single
-skill with `--skill roblox-security`.
+and `review` relies on Claude Code's `roblox-reviewer` agent.
 
 ## What you get
 

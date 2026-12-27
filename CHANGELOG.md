@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [SemVer](https://semver.org/).
 
+## [0.1.4] - 2026-12-27
+
+### Added
+
+- Plugin icon.
+
+### Changed
+
+- The READMEs explain how to use the skills in other agents without showing a
+  command that downloads and runs code, which the Claude directory flags.
+  Skills, commands and the reviewer agent are the same as in 0.1.3.
+
 ## [0.1.3] - 2026-12-27
 
 ### Changed
