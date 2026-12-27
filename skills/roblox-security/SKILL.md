@@ -1,6 +1,6 @@
 ---
 name: roblox-security
-description: Server-authoritative security patterns for Roblox games — validating RemoteEvents/RemoteFunctions, preventing exploits, rate limiting, and never trusting the client. Use when writing or reviewing any code that touches RemoteEvents, RemoteFunctions, player input, currency, damage, inventory, or purchases.
+description: Use before writing or reviewing any Roblox server code that handles RemoteEvents or RemoteFunctions (OnServerEvent, OnServerInvoke) or player-driven currency, damage, inventory, shops or purchases. Server-authoritative validation ladder (type, range, permission, plausibility), NaN/infinity payloads, rate limiting, distance checks.
 ---
 
 # Roblox Security: Never Trust the Client

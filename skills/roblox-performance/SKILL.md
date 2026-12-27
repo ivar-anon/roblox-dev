@@ -1,6 +1,6 @@
 ---
 name: roblox-performance
-description: Roblox performance and memory patterns — connection leak prevention, per-frame allocation discipline, StreamingEnabled, network traffic reduction, instance budgets, and profiling. Use when diagnosing lag/memory growth, writing RunService loops, or reviewing Roblox code for performance.
+description: Use before writing Roblox code that connects events per character or respawn, runs every frame (RenderStepped, Heartbeat, PreRender), fires remotes often, or must survive StreamingEnabled; also when diagnosing lag or memory growth. Connection cleanup, per-frame allocation, network batching, UnreliableRemoteEvent, profiling.
 ---
 
 # Roblox Performance and Memory

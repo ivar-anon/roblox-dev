@@ -1,6 +1,6 @@
 ---
 name: roblox-architecture
-description: Roblox project architecture — ModuleScript patterns over _G, client/server/shared layout, bootstrapping, CollectionService managers, remote organization, and Rojo-friendly structure. Use when starting a Roblox project, adding a new system, restructuring spaghetti scripts, or deciding where code should live.
+description: Use when starting a Roblox project, adding a system, tagging instances with CollectionService (including under StreamingEnabled), restructuring scripts, or deciding where code should live. ModuleScripts over _G, client/server/shared layout, single-entry bootstrapping, remote organization, Rojo layout.
 ---
 
 # Roblox Architecture
