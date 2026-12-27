@@ -66,12 +66,8 @@ automáticamente cada vez que trabajás en código Luau.
 /plugin install roblox-dev@roblox-dev
 ```
 
-O probalo por una sesión:
-
-```bash
-git clone https://github.com/ivar-anon/roblox-dev
-claude --plugin-dir ./roblox-dev
-```
+Para probarlo por una sesión sin instalarlo, descargá este repositorio y abrí
+Claude Code con la opción `--plugin-dir` apuntando a su carpeta.
 
 ### Otros agentes (Codex, Cursor, Gemini CLI, Copilot…)
 
