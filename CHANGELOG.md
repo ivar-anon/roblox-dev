@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [SemVer](https://semver.org/).
 
+## [0.1.5] - 2026-12-27
+
+### Changed
+
+- The READMEs describe how to try the plugin for one session in words, without
+  commands that download and run code.
+
+### Removed
+
+- The icon file added in 0.1.4: the Claude directory does not accept a new image
+  in an update. The listing icon is set in the developer portal instead.
+
 ## [0.1.4] - 2026-12-27
 
 ### Added
